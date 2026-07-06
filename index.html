@@ -2,33 +2,128 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>Website đầu tiên của tôi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hệ thống Quản lý Đơn hàng</title>
 
 <style>
 
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
 body{
-background:#f3f4f6;
-font-family:Arial;
-text-align:center;
-padding-top:80px;
+display:flex;
+background:#f4f6f9;
 }
 
-h1{
+/* Sidebar */
+
+.sidebar{
+width:230px;
+height:100vh;
+background:#2563eb;
+color:white;
+padding:25px;
+position:fixed;
+}
+
+.sidebar h2{
+margin-bottom:35px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar li{
+padding:15px;
+margin-bottom:10px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.sidebar li:hover{
+background:rgba(255,255,255,.2);
+}
+
+/* Main */
+
+.main{
+margin-left:230px;
+padding:30px;
+width:100%;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.header input{
+padding:10px;
+width:250px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+/* Cards */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card h3{
+color:#666;
+margin-bottom:10px;
+}
+
+.card h1{
 color:#2563eb;
-font-size:50px;
 }
 
-p{
-font-size:22px;
+/* Table */
+
+table{
+width:100%;
+background:white;
+border-collapse:collapse;
+border-radius:12px;
+overflow:hidden;
+}
+
+th{
+background:#2563eb;
+color:white;
+padding:15px;
+}
+
+td{
+padding:15px;
+border-bottom:1px solid #eee;
+text-align:center;
 }
 
 button{
-padding:15px 35px;
-font-size:20px;
+padding:8px 16px;
+border:none;
 background:#2563eb;
 color:white;
-border:none;
-border-radius:8px;
+border-radius:6px;
 cursor:pointer;
 }
 
@@ -42,14 +137,123 @@ background:#1d4ed8;
 
 <body>
 
-<h1>Xin chào 👋</h1>
+<div class="sidebar">
 
-<p>Đây là website đầu tiên của Thạch Phụng</p>
+<h2>📦 OMS</h2>
 
-<button onclick="alert('Chúc mừng! Website của bạn đã hoạt động 🎉')">
-Nhấn vào đây
-</button>
+<ul>
+
+<li>🏠 Dashboard</li>
+
+<li>📦 Đơn hàng</li>
+
+<li>☎️ Gọi khách</li>
+
+<li>👥 Khách hàng</li>
+
+<li>📊 Báo cáo</li>
+
+<li>⚙️ Cài đặt</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+
+<h1>Dashboard Quản lý Đơn hàng</h1>
+
+<input type="text" placeholder="🔍 Tìm đơn hàng...">
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Tổng đơn hôm nay</h3>
+<h1>325</h1>
+</div>
+
+<div class="card">
+<h3>Đã xác nhận</h3>
+<h1>280</h1>
+</div>
+
+<div class="card">
+<h3>Không nghe máy</h3>
+<h1>22</h1>
+</div>
+
+<div class="card">
+<h3>Hủy đơn</h3>
+<h1>23</h1>
+</div>
+
+</div>
+
+<table>
+
+<tr>
+
+<th>Mã đơn</th>
+
+<th>Khách hàng</th>
+
+<th>SĐT</th>
+
+<th>Trạng thái</th>
+
+<th>Thao tác</th>
+
+</tr>
+
+<tr>
+
+<td>DH001</td>
+
+<td>Nguyễn Văn A</td>
+
+<td>0901234567</td>
+
+<td>Chờ nhận</td>
+
+<td><button>Chi tiết</button></td>
+
+</tr>
+
+<tr>
+
+<td>DH002</td>
+
+<td>Trần Thị B</td>
+
+<td>0988888888</td>
+
+<td>Không nghe máy</td>
+
+<td><button>Chi tiết</button></td>
+
+</tr>
+
+<tr>
+
+<td>DH003</td>
+
+<td>Lê Văn C</td>
+
+<td>0911111111</td>
+
+<td>Đã xác nhận</td>
+
+<td><button>Chi tiết</button></td>
+
+</tr>
+
+</table>
+
+</div>
 
 </body>
-
 </html>
